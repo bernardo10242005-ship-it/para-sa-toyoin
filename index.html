@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 320px;
+    height: 250px; /* fixed height */
+    position: relative;
+    overflow: hidden;
+}
+
+.question {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #d81b60;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+}
+
+button {
+    width: 100px;
+    height: 55px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    color: white;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.9);
+    box-shadow: 0 0 10px rgba(0,0,0,0.2) inset;
+}
+
+#yesBtn {
+    background: #3399ff; /* blue */
+    position: relative;
+    z-index: 1;
+}
+
+#noBtn {
+    background: #000000; /* black */
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: left 0.5s ease, top 0.5s ease;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #660000;
+}
+
+/* Result div styling */
+#result {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#result h2 {
+    color: #d81b60;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+#result p {
+    color: #ff4d6d;
+    margin: 5px 0 10px 0;
+}
+
+#result img {
+    width: 150px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="question" id="questionText">Will you be my Valentine? 💖</div>
+
+    <div class="buttons" id="buttonsContainer">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <!-- Message area -->
+    <div id="message"></div>
+
+    <!-- Result content with GIF -->
+    <div id="result">
+        <h2>Yay!! Thank you my Valentine 😘💘</h2>
+        <p>I love you so much ❤️</p>
+        <img src="https://media.giphy.com/media/gnXG2hODaCOru/giphy.gif" alt="Valentine GIF">
+    </div>
+</div>
+
+<!-- Audio files -->
+<audio id="noSound" src="nope.mp3"></audio>
+<audio id="yaySound" src="yay.mp3"></audio>
+<audio id="lastNoSound" src="Ayaw.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const resultDiv = document.getElementById("result");
+const container = document.getElementById("buttonsContainer");
+const questionText = document.getElementById("questionText");
+
+const noSound = document.getElementById("noSound");
+const yaySound = document.getElementById("yaySound");
+const lastNoSound = document.getElementById("lastNoSound");
+
+// Array of messages for each NO click
+const noMessages = [
+    "Sige na ba 😢",
+    "Love naman 🥺",
+    "Pleaseee 🥹",
+    "dont break my heart 🥺",
+    "huhuhuhu 🥹🥺"
+];
+
+let noCount = 0;
+
+yesBtn.addEventListener("click", () => {
+    yaySound.currentTime = 0;
+    yaySound.play();
+
+    // Hide buttons and question text
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    questionText.style.display = "none";
+    message.style.display = "none";
+
+    // Show the result div with GIF
+    resultDiv.style.display = "block";
+});
+
+noBtn.addEventListener("click", () => {
+    noSound.currentTime = 0;
+    noSound.play();
+
+    // Show message according to the click number
+    if(noCount < noMessages.length){
+        message.textContent = noMessages[noCount];
+    } else {
+        message.textContent = "wala kang choice 🤣😂";
+        noBtn.style.display = "none";
+        lastNoSound.currentTime = 0;
+        lastNoSound.play();
+        return;
+    }
+
+    noCount++;
+
+    // Smooth sliding
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = containerRect.width - btnRect.width;
+    const maxY = containerRect.height - btnRect.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+});
+</script>
+
+</body>
+</html>
